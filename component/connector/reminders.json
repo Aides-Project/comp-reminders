@@ -1,0 +1,314 @@
+{
+  "datasets": [
+    {
+      "id": "reminders",
+      "name": "Reminders",
+      "version": 1,
+      "collections": [
+        {
+          "id": "reminders",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "done",
+                  "cancelled"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "time": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 5
+              },
+              "zone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "status",
+              "date",
+              "time",
+              "zone"
+            ],
+            "additionalProperties": false
+          },
+          "unique": [
+            "id"
+          ]
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "list",
+      "name": "Read reminders",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sort": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "descending": {
+            "type": "boolean"
+          },
+          "filter": {
+            "type": "object"
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0,
+            "maxItems": 12
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent",
+        "automation"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "list",
+        "slot": "reminders",
+        "collection": "reminders"
+      },
+      "keywords": [
+        "Reminders",
+        "提醒事项"
+      ],
+      "description": "Read matching reminders with the dataset revision and record versions. Use filter for exact matches or where with field, op and value."
+    },
+    {
+      "id": "save",
+      "name": "Create or update reminders",
+      "input": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "done",
+                    "cancelled"
+                  ]
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "time": {
+                  "type": "string",
+                  "minLength": 5,
+                  "maxLength": 5
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "status",
+                "date",
+                "time",
+                "zone"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "records",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "create",
+        "update"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "slot": "reminders",
+        "collection": "reminders"
+      },
+      "description": "Read the dataset revision first. Create with a fresh id. To change a record submit all fields and the exact version from list. Never retry a conflict without a fresh review.",
+      "keywords": [
+        "Reminders",
+        "提醒事项"
+      ],
+      "examples": [
+        "Remind me tomorrow at 09:00 in Europe/London"
+      ],
+      "verification": {
+        "changed": "changed",
+        "revision": "revision"
+      }
+    },
+    {
+      "id": "delete",
+      "name": "Delete one record",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "delete"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "delete",
+        "slot": "reminders",
+        "collection": "reminders"
+      },
+      "verification": {
+        "changed": "changed",
+        "revision": "revision"
+      },
+      "keywords": [
+        "Reminders",
+        "提醒事项"
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "id": "due",
+      "slot": "reminders",
+      "collection": "reminders",
+      "dateField": "date",
+      "titleField": "title",
+      "timeField": "time",
+      "zoneField": "zone",
+      "when": {
+        "status": "pending"
+      }
+    }
+  ]
+}

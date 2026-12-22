@@ -1,0 +1,19 @@
+{
+  "component.name": "Reminders",
+  "connector.reminders.name": "Reminders",
+  "view.reminders.name": "Reminders",
+  "component.description": "Schedule reminders with a local date, time and time zone.",
+  "action.create": "New reminder",
+  "field.title": "Title",
+  "field.status": "Status",
+  "option.pending": "Pending",
+  "option.done": "Done",
+  "option.cancelled": "Cancelled",
+  "field.date": "Date",
+  "field.time": "Time",
+  "field.zone": "IANA time zone",
+  "action.save": "Save",
+  "action.delete": "Delete",
+  "empty": "No records yet",
+  "error": "Could not load records."
+}

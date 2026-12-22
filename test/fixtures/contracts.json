@@ -1,0 +1,77 @@
+[
+  {
+    "connector": "reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "reminders",
+    "operation": "list",
+    "caller": "agent",
+    "input": {
+      "limit": 501
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reminders",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "study",
+          "title": "Review optics",
+          "date": "2028-02-29",
+          "time": "15:00",
+          "zone": "Europe/London",
+          "status": "pending"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "reminders",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "records": [
+        {
+          "id": "study",
+          "title": "Review optics",
+          "date": "2028-02-29",
+          "time": "15:00",
+          "zone": "Europe/London",
+          "status": "pending"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reminders",
+    "operation": "delete",
+    "caller": "widget",
+    "input": {
+      "id": "study",
+      "revision": 0,
+      "version": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reminders",
+    "operation": "delete",
+    "caller": "view",
+    "input": {
+      "id": "study",
+      "revision": 1,
+      "version": 1
+    },
+    "expect": "accept"
+  }
+]

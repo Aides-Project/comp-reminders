@@ -1,0 +1,16 @@
+{
+  "rows": {
+    "items": [
+      {
+        "id": "study",
+        "title": "Review optics",
+        "date": "2028-02-29",
+        "time": "15:00",
+        "zone": "Europe/London",
+        "status": "pending",
+        "version": 1
+      }
+    ],
+    "revision": 1
+  }
+}

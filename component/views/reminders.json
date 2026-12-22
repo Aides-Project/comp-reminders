@@ -1,0 +1,218 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.reminders.name",
+  "state": {
+    "new-status": "pending",
+    "new-zone": "UTC",
+    "edit-status": "pending",
+    "edit-zone": "UTC"
+  },
+  "dataSources": [
+    {
+      "id": "rows",
+      "operation": "list",
+      "input": {
+        "limit": 500,
+        "sort": "date"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "add",
+      "operation": "save",
+      "name": "@l10n:action.save",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "title": "$state.new-title",
+            "status": "$state.new-status",
+            "date": "$state.new-date",
+            "time": "$state.new-time",
+            "zone": "$state.new-zone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edit",
+      "operation": "save",
+      "name": "@l10n:action.save",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "title": "$state.edit-title",
+            "status": "$state.edit-status",
+            "date": "$state.edit-date",
+            "time": "$state.edit-time",
+            "zone": "$state.edit-zone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete",
+      "operation": "delete",
+      "name": "@l10n:action.delete",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "revision": "$data.rows.revision"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "sheet",
+      "title": "@l10n:action.create",
+      "children": [
+        {
+          "type": "input",
+          "title": "@l10n:field.title",
+          "id": "new-title",
+          "required": true
+        },
+        {
+          "type": "segmented",
+          "title": "@l10n:field.status",
+          "id": "new-status",
+          "required": true,
+          "options": [
+            "pending",
+            "done",
+            "cancelled"
+          ],
+          "optionLabels": [
+            "@l10n:option.pending",
+            "@l10n:option.done",
+            "@l10n:option.cancelled"
+          ]
+        },
+        {
+          "type": "date",
+          "title": "@l10n:field.date",
+          "id": "new-date",
+          "required": true
+        },
+        {
+          "type": "time",
+          "title": "@l10n:field.time",
+          "id": "new-time",
+          "required": true
+        },
+        {
+          "type": "input",
+          "title": "@l10n:field.zone",
+          "id": "new-zone",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.save",
+          "action": "add"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "source": "rows",
+      "fields": [
+        "title",
+        "status",
+        "date",
+        "time",
+        "zone"
+      ],
+      "reference": [
+        "title",
+        "status",
+        "date",
+        "time",
+        "zone"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "date": {
+          "label": "@l10n:field.date",
+          "format": "date"
+        },
+        "time": {
+          "label": "@l10n:field.time"
+        },
+        "zone": {
+          "label": "@l10n:field.zone",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "title": "@l10n:field.title",
+          "id": "edit-title",
+          "required": true,
+          "initialField": "title"
+        },
+        {
+          "type": "segmented",
+          "title": "@l10n:field.status",
+          "id": "edit-status",
+          "required": true,
+          "initialField": "status",
+          "options": [
+            "pending",
+            "done",
+            "cancelled"
+          ],
+          "optionLabels": [
+            "@l10n:option.pending",
+            "@l10n:option.done",
+            "@l10n:option.cancelled"
+          ]
+        },
+        {
+          "type": "date",
+          "title": "@l10n:field.date",
+          "id": "edit-date",
+          "required": true,
+          "initialField": "date"
+        },
+        {
+          "type": "time",
+          "title": "@l10n:field.time",
+          "id": "edit-time",
+          "required": true,
+          "initialField": "time"
+        },
+        {
+          "type": "input",
+          "title": "@l10n:field.zone",
+          "id": "edit-zone",
+          "required": true,
+          "initialField": "zone"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.save",
+          "action": "edit"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.delete",
+          "action": "delete"
+        }
+      ]
+    }
+  ],
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error"
+}

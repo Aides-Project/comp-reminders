@@ -1,0 +1,19 @@
+{
+  "component.name": "提醒事项",
+  "connector.reminders.name": "提醒事项",
+  "view.reminders.name": "提醒事项",
+  "component.description": "按指定日期、时间和时区管理提醒。",
+  "action.create": "新建提醒事项",
+  "field.title": "标题",
+  "field.status": "状态",
+  "option.pending": "待处理",
+  "option.done": "已完成",
+  "option.cancelled": "已取消",
+  "field.date": "日期",
+  "field.time": "时间",
+  "field.zone": "时区",
+  "action.save": "保存",
+  "action.delete": "删除",
+  "empty": "暂无记录",
+  "error": "无法载入记录。"
+}

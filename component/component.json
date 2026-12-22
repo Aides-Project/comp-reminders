@@ -1,12 +1,26 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "reminders",
+  "name": "Reminders",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.0",
+  "description": "Schedule reminders with a local date, time and time zone.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "connectors": [
+    {
+      "id": "reminders",
+      "name": "Reminders",
+      "entry": "connector/reminders.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "reminders",
+      "name": "Reminders",
+      "entry": "views/reminders.json",
+      "requires": [
+        "connector:reminders"
+      ]
+    }
   ]
 }
