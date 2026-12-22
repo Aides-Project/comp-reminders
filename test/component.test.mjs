@@ -27,5 +27,6 @@ test('Only pending reminders are scheduled at their own time and zone',()=>{
   assert.deepEqual(rule.when,{status:'pending'})
   assert.deepEqual([rule.dateField,rule.timeField,rule.zoneField],['date','time','zone'])
   assert.deepEqual(view.layout.at(-1).children.find(n=>n.initialField==='status').options,['pending','done','cancelled'])
+  assert.equal(view.layout.at(-1).columns.zone.detail,undefined)
   assert.equal(sample.rows.items[0].zone,'Europe/London')
 })

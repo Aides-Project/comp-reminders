@@ -150,8 +150,7 @@
           "label": "@l10n:field.time"
         },
         "zone": {
-          "label": "@l10n:field.zone",
-          "detail": true
+          "label": "@l10n:field.zone"
         }
       },
       "children": [
