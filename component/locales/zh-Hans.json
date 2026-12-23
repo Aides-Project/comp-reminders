@@ -1,8 +1,8 @@
 {
   "component.name": "提醒事项",
-  "connector.reminders.name": "提醒事项",
-  "view.reminders.name": "提醒事项",
-  "component.description": "按指定日期、时间和时区管理提醒。",
+  "connector.reminders.name": "Aides 本地提醒",
+  "view.reminders.name": "Aides 本地提醒",
+  "component.description": "在 Aides 中管理本地提醒，或使用选定的 Apple 提醒事项列表。",
   "action.create": "新建提醒事项",
   "field.title": "标题",
   "field.status": "状态",
@@ -15,5 +15,6 @@
   "action.save": "保存",
   "action.delete": "删除",
   "empty": "暂无记录",
-  "error": "无法载入记录。"
+  "error": "无法载入记录。",
+  "connector.apple-reminders.name": "Apple 提醒事项"
 }

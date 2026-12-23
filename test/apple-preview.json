@@ -1,0 +1,38 @@
+{
+  "system": {
+    "source": "apple.reminders",
+    "notificationOwner": "system",
+    "items": [
+      {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "status": "pending",
+        "title": "Review optics",
+        "priority": 1,
+        "date": "2028-02-29",
+        "time": "09:00",
+        "zone": "Asia/Shanghai",
+        "alarm": "",
+        "minutesBefore": 15,
+        "frequency": "weekly",
+        "interval": 2,
+        "complex": false
+      },
+      {
+        "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "status": "pending",
+        "title": "Return books",
+        "priority": 0,
+        "date": "2028-02-29",
+        "time": "",
+        "zone": "",
+        "alarm": "",
+        "minutesBefore": -1,
+        "frequency": "none",
+        "interval": 1,
+        "complex": false
+      }
+    ]
+  }
+}

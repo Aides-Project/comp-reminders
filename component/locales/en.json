@@ -1,8 +1,8 @@
 {
   "component.name": "Reminders",
-  "connector.reminders.name": "Reminders",
-  "view.reminders.name": "Reminders",
-  "component.description": "Schedule reminders with a local date, time and time zone.",
+  "connector.reminders.name": "Aides reminders",
+  "view.reminders.name": "Aides reminders",
+  "component.description": "Keep reminders in Aides or manage a selected Apple Reminders list.",
   "action.create": "New reminder",
   "field.title": "Title",
   "field.status": "Status",
@@ -15,5 +15,6 @@
   "action.save": "Save",
   "action.delete": "Delete",
   "empty": "No records yet",
-  "error": "Could not load records."
+  "error": "Could not load records.",
+  "connector.apple-reminders.name": "Apple Reminders"
 }

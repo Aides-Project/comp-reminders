@@ -2,21 +2,26 @@
   "schemaVersion": 1,
   "id": "reminders",
   "name": "Reminders",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.0",
-  "description": "Schedule reminders with a local date, time and time zone.",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.1",
+  "description": "Keep reminders in Aides or manage a selected Apple Reminders list.",
   "license": "MIT",
   "connectors": [
     {
       "id": "reminders",
-      "name": "Reminders",
+      "name": "Aides reminders",
       "entry": "connector/reminders.json"
+    },
+    {
+      "id": "apple-reminders",
+      "name": "Apple Reminders",
+      "entry": "connector/apple-reminders.json"
     }
   ],
   "views": [
     {
       "id": "reminders",
-      "name": "Reminders",
+      "name": "Aides reminders",
       "entry": "views/reminders.json",
       "requires": [
         "connector:reminders"

@@ -1,0 +1,646 @@
+[
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "status": "pending",
+      "search": "",
+      "offset": 0,
+      "limit": 50
+    },
+    "expect": "accept",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "status": "pending",
+          "title": "Review optics",
+          "priority": 1,
+          "date": "2028-02-29",
+          "time": "09:00",
+          "zone": "Asia/Shanghai",
+          "alarm": "",
+          "minutesBefore": 15,
+          "frequency": "weekly",
+          "interval": 2,
+          "complex": false
+        },
+        {
+          "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "status": "pending",
+          "title": "Return books",
+          "priority": 0,
+          "date": "2028-02-29",
+          "time": "",
+          "zone": "",
+          "alarm": "",
+          "minutesBefore": -1,
+          "frequency": "none",
+          "interval": 1,
+          "complex": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "agent",
+    "input": {
+      "status": "done",
+      "search": "Review",
+      "limit": 1
+    },
+    "expect": "accept",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "status": "done",
+          "title": "Review optics",
+          "priority": 1,
+          "date": "2028-02-29",
+          "time": "09:00",
+          "zone": "Asia/Shanghai",
+          "alarm": "",
+          "minutesBefore": 15,
+          "frequency": "weekly",
+          "interval": 2,
+          "complex": false
+        }
+      ],
+      "next": 1
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "status": "all",
+      "offset": 1
+    },
+    "expect": "accept",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "items": []
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "get",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "status": "pending",
+          "title": "Review optics",
+          "priority": 1,
+          "date": "2028-02-29",
+          "time": "09:00",
+          "zone": "Asia/Shanghai",
+          "alarm": "",
+          "minutesBefore": 15,
+          "frequency": "weekly",
+          "interval": 2,
+          "complex": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Review optics",
+      "priority": 1,
+      "date": "2028-02-29",
+      "time": "09:00",
+      "zone": "Asia/Shanghai",
+      "alarm": "",
+      "minutesBefore": 15,
+      "frequency": "weekly",
+      "interval": 2
+    },
+    "expect": "accept",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "status": "pending",
+          "title": "Review optics",
+          "priority": 1,
+          "date": "2028-02-29",
+          "time": "09:00",
+          "zone": "Asia/Shanghai",
+          "alarm": "",
+          "minutesBefore": 15,
+          "frequency": "weekly",
+          "interval": 2,
+          "complex": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "title": "Return books",
+      "date": "2028-02-29"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "items": [
+        {
+          "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "status": "pending",
+          "title": "Return books",
+          "priority": 0,
+          "date": "2028-02-29",
+          "time": "",
+          "zone": "",
+          "alarm": "",
+          "minutesBefore": -1,
+          "frequency": "none",
+          "interval": 1,
+          "complex": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Check offset",
+      "alarm": "2028-02-29T09:00:00+08:00"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedTitle": "Review optics",
+      "priority": 5
+    },
+    "expect": "accept",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "status": "pending",
+          "title": "Review optics",
+          "priority": 5,
+          "date": "2028-02-29",
+          "time": "09:00",
+          "zone": "Asia/Shanghai",
+          "alarm": "",
+          "minutesBefore": 15,
+          "frequency": "weekly",
+          "interval": 2,
+          "complex": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "complete",
+    "caller": "agent",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "status": "done",
+          "title": "Review optics",
+          "priority": 1,
+          "date": "2028-02-29",
+          "time": "09:00",
+          "zone": "Asia/Shanghai",
+          "alarm": "",
+          "minutesBefore": 15,
+          "frequency": "weekly",
+          "interval": 2,
+          "complex": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "status": "pending",
+          "title": "Review optics",
+          "priority": 1,
+          "date": "2028-02-29",
+          "time": "09:00",
+          "zone": "Asia/Shanghai",
+          "alarm": "",
+          "minutesBefore": 15,
+          "frequency": "weekly",
+          "interval": 2,
+          "complex": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "delete",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "deleted": true
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "status": "cancelled"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 101
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "offset": -1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "search": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "account": "iCloud"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "list": "local"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Demo",
+      "minutesBefore": 525601
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Demo",
+      "priority": 10
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Demo",
+      "frequency": "hourly"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Demo",
+      "interval": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Demo",
+      "date": "2028-02-29Z"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Demo",
+      "notify": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Demo",
+      "destination": "local"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "complete",
+    "caller": "view",
+    "input": {
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "complete",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "complete",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "delete",
+    "caller": "view",
+    "input": {
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "delete",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "delete",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "delete",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedTitle": "Review optics"
+    },
+    "expect": "deny",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "deleted": false
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "get",
+    "caller": "view",
+    "input": {
+      "id": "local"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "aides",
+      "items": []
+    }
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "widget",
+    "input": {
+      "title": "Test"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "get",
+    "caller": "script",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  }
+]

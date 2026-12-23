@@ -1,0 +1,1238 @@
+{
+  "resources": [
+    {
+      "id": "apple",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "list",
+      "name": "Find Apple reminders",
+      "description": "Read only the selected system list. Filter by status (default pending) and title substring. Use next as offset. Resolve duplicate titles and lists with the user before editing.",
+      "keywords": [
+        "Apple Reminders",
+        "Apple 提醒事项",
+        "系统提醒",
+        "查找提醒",
+        "已完成"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "done",
+              "all"
+            ]
+          },
+          "search": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "apple.reminders"
+            ]
+          },
+          "notificationOwner": {
+            "type": "string",
+            "enum": [
+              "system"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "done"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9
+                },
+                "date": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "time": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 5
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 96
+                },
+                "alarm": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "minutesBefore": {
+                  "type": "integer",
+                  "minimum": -1,
+                  "maximum": 525600
+                },
+                "frequency": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "daily",
+                    "weekly",
+                    "monthly",
+                    "yearly"
+                  ]
+                },
+                "interval": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 365
+                },
+                "complex": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "revision",
+                "status",
+                "title",
+                "priority",
+                "date",
+                "time",
+                "zone",
+                "alarm",
+                "minutesBefore",
+                "frequency",
+                "interval",
+                "complex"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "source",
+          "notificationOwner",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.reminders"
+        },
+        "action": "read"
+      }
+    },
+    {
+      "id": "get",
+      "name": "Read one Apple reminder",
+      "description": "Refresh the selected Apple reminder using the id from this binding only. Keep its exact revision and original title for approval.",
+      "keywords": [
+        "Apple Reminders",
+        "Apple 提醒事项",
+        "系统提醒",
+        "查看提醒"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "apple.reminders"
+            ]
+          },
+          "notificationOwner": {
+            "type": "string",
+            "enum": [
+              "system"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "done"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9
+                },
+                "date": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "time": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 5
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 96
+                },
+                "alarm": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "minutesBefore": {
+                  "type": "integer",
+                  "minimum": -1,
+                  "maximum": 525600
+                },
+                "frequency": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "daily",
+                    "weekly",
+                    "monthly",
+                    "yearly"
+                  ]
+                },
+                "interval": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 365
+                },
+                "complex": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "revision",
+                "status",
+                "title",
+                "priority",
+                "date",
+                "time",
+                "zone",
+                "alarm",
+                "minutesBefore",
+                "frequency",
+                "interval",
+                "complex"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "notificationOwner",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.reminders"
+        },
+        "action": "read"
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create an Apple reminder",
+      "description": "Use only the requested Apple list. Never duplicate reminders or notices in Aides. Send date YYYY-MM-DD alone or with time HH:mm and IANA zone. Use one absolute RFC 3339 alarm or minutesBefore for a timed reminder. Repeats require a date and only support relative alarms. Check receipts before retrying.",
+      "keywords": [
+        "Apple Reminders",
+        "Apple 提醒事项",
+        "系统提醒",
+        "新建系统提醒",
+        "重复提醒"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "date": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "time": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 96
+          },
+          "alarm": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 25
+          },
+          "minutesBefore": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 525600
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "none",
+              "daily",
+              "weekly",
+              "monthly",
+              "yearly"
+            ]
+          },
+          "interval": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "apple.reminders"
+            ]
+          },
+          "notificationOwner": {
+            "type": "string",
+            "enum": [
+              "system"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "done"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9
+                },
+                "date": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "time": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 5
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 96
+                },
+                "alarm": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "minutesBefore": {
+                  "type": "integer",
+                  "minimum": -1,
+                  "maximum": 525600
+                },
+                "frequency": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "daily",
+                    "weekly",
+                    "monthly",
+                    "yearly"
+                  ]
+                },
+                "interval": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 365
+                },
+                "complex": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "revision",
+                "status",
+                "title",
+                "priority",
+                "date",
+                "time",
+                "zone",
+                "alarm",
+                "minutesBefore",
+                "frequency",
+                "interval",
+                "complex"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "notificationOwner",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.reminders"
+        },
+        "action": "create"
+      }
+    },
+    {
+      "id": "update",
+      "name": "Edit an Apple reminder",
+      "description": "Send the original id, revision and expectedTitle with changed fields. Send date, time and zone together. Clear with empty strings. For complex schedules edit title or priority only. Changing the alarm replaces it. Never retry automatically.",
+      "keywords": [
+        "Apple Reminders",
+        "Apple 提醒事项",
+        "系统提醒",
+        "修改提醒",
+        "优先级"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "expectedTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "date": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "time": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 96
+          },
+          "alarm": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 25
+          },
+          "minutesBefore": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 525600
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "none",
+              "daily",
+              "weekly",
+              "monthly",
+              "yearly"
+            ]
+          },
+          "interval": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "expectedTitle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "apple.reminders"
+            ]
+          },
+          "notificationOwner": {
+            "type": "string",
+            "enum": [
+              "system"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "done"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9
+                },
+                "date": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "time": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 5
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 96
+                },
+                "alarm": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "minutesBefore": {
+                  "type": "integer",
+                  "minimum": -1,
+                  "maximum": 525600
+                },
+                "frequency": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "daily",
+                    "weekly",
+                    "monthly",
+                    "yearly"
+                  ]
+                },
+                "interval": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 365
+                },
+                "complex": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "revision",
+                "status",
+                "title",
+                "priority",
+                "date",
+                "time",
+                "zone",
+                "alarm",
+                "minutesBefore",
+                "frequency",
+                "interval",
+                "complex"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "notificationOwner",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.reminders"
+        },
+        "action": "update"
+      }
+    },
+    {
+      "id": "complete",
+      "name": "Complete an Apple reminder",
+      "description": "Complete the selected pending reminder after checking its revision and original title. Apple may create the next occurrence. Do not create another reminder.",
+      "keywords": [
+        "Apple Reminders",
+        "Apple 提醒事项",
+        "系统提醒",
+        "完成提醒"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "expectedTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "expectedTitle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "apple.reminders"
+            ]
+          },
+          "notificationOwner": {
+            "type": "string",
+            "enum": [
+              "system"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "done"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9
+                },
+                "date": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "time": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 5
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 96
+                },
+                "alarm": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "minutesBefore": {
+                  "type": "integer",
+                  "minimum": -1,
+                  "maximum": 525600
+                },
+                "frequency": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "daily",
+                    "weekly",
+                    "monthly",
+                    "yearly"
+                  ]
+                },
+                "interval": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 365
+                },
+                "complex": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "revision",
+                "status",
+                "title",
+                "priority",
+                "date",
+                "time",
+                "zone",
+                "alarm",
+                "minutesBefore",
+                "frequency",
+                "interval",
+                "complex"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "notificationOwner",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.reminders"
+        },
+        "action": "update"
+      }
+    },
+    {
+      "id": "reopen",
+      "name": "Reopen an Apple reminder",
+      "description": "Reopen the selected completed Apple reminder using its latest revision and original title. Apple manages its alerts.",
+      "keywords": [
+        "Apple Reminders",
+        "Apple 提醒事项",
+        "系统提醒",
+        "重新打开提醒"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "expectedTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "expectedTitle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "apple.reminders"
+            ]
+          },
+          "notificationOwner": {
+            "type": "string",
+            "enum": [
+              "system"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "done"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9
+                },
+                "date": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "time": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 5
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 96
+                },
+                "alarm": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "minutesBefore": {
+                  "type": "integer",
+                  "minimum": -1,
+                  "maximum": 525600
+                },
+                "frequency": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "daily",
+                    "weekly",
+                    "monthly",
+                    "yearly"
+                  ]
+                },
+                "interval": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 365
+                },
+                "complex": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "revision",
+                "status",
+                "title",
+                "priority",
+                "date",
+                "time",
+                "zone",
+                "alarm",
+                "minutesBefore",
+                "frequency",
+                "interval",
+                "complex"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "notificationOwner",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.reminders"
+        },
+        "action": "update"
+      }
+    },
+    {
+      "id": "delete",
+      "name": "Delete an Apple reminder",
+      "description": "Delete only the selected Apple reminder matching its latest revision and original title. Warn about later repeats and shared lists. Do not retry an uncertain deletion.",
+      "keywords": [
+        "Apple Reminders",
+        "Apple 提醒事项",
+        "系统提醒",
+        "删除提醒"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "expectedTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "expectedTitle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "apple.reminders"
+            ]
+          },
+          "notificationOwner": {
+            "type": "string",
+            "enum": [
+              "system"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "deleted": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "source",
+          "notificationOwner",
+          "id",
+          "deleted"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "delete",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.reminders"
+        },
+        "action": "delete"
+      }
+    }
+  ]
+}
