@@ -27,7 +27,10 @@
           "minutesBefore": 15,
           "frequency": "weekly",
           "interval": 2,
-          "complex": false
+          "complex": false,
+          "pending": true,
+          "done": false,
+          "simple": true
         },
         {
           "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -42,7 +45,10 @@
           "minutesBefore": -1,
           "frequency": "none",
           "interval": 1,
-          "complex": false
+          "complex": false,
+          "pending": true,
+          "done": false,
+          "simple": true
         }
       ]
     }
@@ -74,7 +80,10 @@
           "minutesBefore": 15,
           "frequency": "weekly",
           "interval": 2,
-          "complex": false
+          "complex": false,
+          "pending": false,
+          "done": true,
+          "simple": true
         }
       ],
       "next": 1
@@ -120,7 +129,10 @@
           "minutesBefore": 15,
           "frequency": "weekly",
           "interval": 2,
-          "complex": false
+          "complex": false,
+          "pending": true,
+          "done": false,
+          "simple": true
         }
       ]
     }
@@ -158,7 +170,10 @@
           "minutesBefore": 15,
           "frequency": "weekly",
           "interval": 2,
-          "complex": false
+          "complex": false,
+          "pending": true,
+          "done": false,
+          "simple": true
         }
       ]
     }
@@ -189,7 +204,10 @@
           "minutesBefore": -1,
           "frequency": "none",
           "interval": 1,
-          "complex": false
+          "complex": false,
+          "pending": true,
+          "done": false,
+          "simple": true
         }
       ]
     }
@@ -232,7 +250,10 @@
           "minutesBefore": 15,
           "frequency": "weekly",
           "interval": 2,
-          "complex": false
+          "complex": false,
+          "pending": true,
+          "done": false,
+          "simple": true
         }
       ]
     }
@@ -264,7 +285,10 @@
           "minutesBefore": 15,
           "frequency": "weekly",
           "interval": 2,
-          "complex": false
+          "complex": false,
+          "pending": false,
+          "done": true,
+          "simple": true
         }
       ]
     }
@@ -296,7 +320,10 @@
           "minutesBefore": 15,
           "frequency": "weekly",
           "interval": 2,
-          "complex": false
+          "complex": false,
+          "pending": true,
+          "done": false,
+          "simple": true
         }
       ]
     }
@@ -642,5 +669,86 @@
       "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Bad value",
+      "time": "23:59:01"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Bad value",
+      "time": 12
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Bad value",
+      "zone": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Bad value",
+      "minutesBefore": -2
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Bad value",
+      "interval": 366
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "apple-reminders",
+    "operation": "list",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "source": "apple.reminders",
+      "notificationOwner": "system",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "status": "pending",
+          "title": "Review optics",
+          "priority": 1,
+          "date": "2028-02-29",
+          "time": "09:00",
+          "zone": "Asia/Shanghai",
+          "alarm": "",
+          "minutesBefore": 15,
+          "frequency": "weekly",
+          "interval": 366,
+          "complex": true,
+          "pending": true,
+          "done": false,
+          "simple": false
+        }
+      ]
+    },
+    "expect": "accept"
   }
 ]

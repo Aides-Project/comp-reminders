@@ -1,0 +1,619 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.apple-reminders.name",
+  "state": {
+    "status": "pending",
+    "search": "",
+    "offset": 0,
+    "internal": false,
+    "new-title": "",
+    "new-priority": 0,
+    "new-date": "",
+    "new-time": "",
+    "new-zone": "",
+    "new-minutesBefore": -1,
+    "new-alarm": "",
+    "new-frequency": "none",
+    "new-interval": 1
+  },
+  "dataSources": [
+    {
+      "id": "system",
+      "operation": "list",
+      "name": "@l10n:view.apple-reminders.name",
+      "input": {
+        "status": "$state.status",
+        "search": "$state.search",
+        "offset": "$state.offset",
+        "limit": 50
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "create",
+      "name": "@l10n:apple.create",
+      "operation": "create",
+      "input": {
+        "title": "$state.new-title",
+        "priority": "$state.new-priority",
+        "date": "$state.new-date",
+        "time": "$state.new-time",
+        "zone": "$state.new-zone",
+        "minutesBefore": "$state.new-minutesBefore",
+        "alarm": "$state.new-alarm",
+        "frequency": "$state.new-frequency",
+        "interval": "$state.new-interval"
+      }
+    },
+    {
+      "id": "get",
+      "name": "@l10n:apple.get",
+      "operation": "get",
+      "input": {
+        "id": "$row.id"
+      }
+    },
+    {
+      "id": "rename",
+      "name": "@l10n:apple.rename",
+      "operation": "update",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "expectedTitle": "$row.title",
+        "title": "$state.edit-title",
+        "priority": "$state.edit-priority"
+      }
+    },
+    {
+      "id": "reschedule",
+      "name": "@l10n:apple.reschedule",
+      "operation": "update",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "expectedTitle": "$row.title",
+        "date": "$state.edit-date",
+        "time": "$state.edit-time",
+        "zone": "$state.edit-zone",
+        "minutesBefore": "$state.edit-minutesBefore",
+        "alarm": "$state.edit-alarm",
+        "frequency": "$state.edit-frequency",
+        "interval": "$state.edit-interval"
+      }
+    },
+    {
+      "id": "complete",
+      "name": "@l10n:apple.complete",
+      "operation": "complete",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "expectedTitle": "$row.title"
+      }
+    },
+    {
+      "id": "reopen",
+      "name": "@l10n:apple.reopen",
+      "operation": "reopen",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "expectedTitle": "$row.title"
+      }
+    },
+    {
+      "id": "delete",
+      "name": "@l10n:apple.delete",
+      "operation": "delete",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "expectedTitle": "$row.title"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:apple.source"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:apple.notice"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:apple.new",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:apple.source"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:apple.notice"
+        },
+        {
+          "type": "input",
+          "title": "@l10n:field.title",
+          "id": "new-title",
+          "required": true
+        },
+        {
+          "type": "number",
+          "title": "@l10n:field.priority",
+          "id": "new-priority",
+          "integer": true,
+          "required": true
+        },
+        {
+          "type": "group",
+          "title": "@l10n:apple.schedule",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:apple.dueHint"
+            },
+            {
+              "type": "input",
+              "title": "@l10n:apple.date",
+              "id": "new-date"
+            },
+            {
+              "type": "input",
+              "title": "@l10n:apple.time",
+              "id": "new-time"
+            },
+            {
+              "type": "input",
+              "title": "@l10n:field.zone",
+              "id": "new-zone"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:apple.alarmHint"
+            },
+            {
+              "type": "number",
+              "title": "@l10n:field.minutesBefore",
+              "id": "new-minutesBefore",
+              "integer": true,
+              "required": true
+            },
+            {
+              "type": "input",
+              "title": "@l10n:field.alarm",
+              "id": "new-alarm"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:apple.repeatHint"
+            },
+            {
+              "type": "picker",
+              "title": "@l10n:field.frequency",
+              "id": "new-frequency",
+              "options": [
+                "none",
+                "daily",
+                "weekly",
+                "monthly",
+                "yearly"
+              ],
+              "optionLabels": [
+                "@l10n:option.none",
+                "@l10n:option.daily",
+                "@l10n:option.weekly",
+                "@l10n:option.monthly",
+                "@l10n:option.yearly"
+              ],
+              "required": true
+            },
+            {
+              "type": "number",
+              "title": "@l10n:field.interval",
+              "id": "new-interval",
+              "integer": true,
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "title": "@l10n:apple.create",
+          "action": "create"
+        },
+        {
+          "type": "result",
+          "title": "@l10n:apple.created",
+          "action": "create",
+          "fields": [
+            "title",
+            "date",
+            "time",
+            "zone"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "date": {
+              "label": "@l10n:field.date"
+            },
+            "time": {
+              "label": "@l10n:field.time"
+            },
+            "zone": {
+              "label": "@l10n:field.zone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:apple.filter",
+      "children": [
+        {
+          "type": "segmented",
+          "title": "@l10n:field.status",
+          "id": "status",
+          "required": true,
+          "options": [
+            "pending",
+            "done",
+            "all"
+          ],
+          "optionLabels": [
+            "@l10n:option.pending",
+            "@l10n:option.done",
+            "@l10n:option.all"
+          ]
+        },
+        {
+          "type": "search",
+          "title": "@l10n:apple.query",
+          "id": "search"
+        },
+        {
+          "type": "number",
+          "title": "@l10n:apple.offset",
+          "id": "offset",
+          "integer": true,
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:apple.apply"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "source": "system",
+      "fields": [
+        "title",
+        "status",
+        "date",
+        "time",
+        "zone",
+        "priority",
+        "minutesBefore",
+        "alarm",
+        "frequency",
+        "interval",
+        "complex"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "date": {
+          "label": "@l10n:field.date",
+          "format": "date"
+        },
+        "time": {
+          "label": "@l10n:field.time"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "priority": {
+          "label": "@l10n:field.priority",
+          "detail": true
+        },
+        "minutesBefore": {
+          "label": "@l10n:field.minutesBefore",
+          "detail": true
+        },
+        "alarm": {
+          "label": "@l10n:field.alarm",
+          "detail": true
+        },
+        "frequency": {
+          "label": "@l10n:field.frequency",
+          "detail": true
+        },
+        "interval": {
+          "label": "@l10n:field.interval",
+          "detail": true
+        },
+        "complex": {
+          "label": "@l10n:field.complex",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "toggle",
+          "title": "@l10n:option.pending",
+          "id": "is-pending",
+          "initialField": "pending",
+          "visibleWhen": "internal"
+        },
+        {
+          "type": "toggle",
+          "title": "@l10n:option.done",
+          "id": "is-done",
+          "initialField": "done",
+          "visibleWhen": "internal"
+        },
+        {
+          "type": "toggle",
+          "title": "@l10n:apple.schedule",
+          "id": "is-simple",
+          "initialField": "simple",
+          "visibleWhen": "internal"
+        },
+        {
+          "type": "toggle",
+          "title": "@l10n:field.complex",
+          "id": "is-complex",
+          "initialField": "complex",
+          "visibleWhen": "internal"
+        },
+        {
+          "type": "picker",
+          "title": "@l10n:field.status",
+          "id": "row-status",
+          "initialField": "status",
+          "visibleWhen": "internal",
+          "options": [
+            "pending",
+            "done"
+          ],
+          "optionLabels": [
+            "@l10n:option.pending",
+            "@l10n:option.done"
+          ]
+        },
+        {
+          "type": "picker",
+          "title": "@l10n:field.frequency",
+          "id": "row-frequency",
+          "initialField": "frequency",
+          "visibleWhen": "internal",
+          "options": [
+            "none",
+            "daily",
+            "weekly",
+            "monthly",
+            "yearly"
+          ],
+          "optionLabels": [
+            "@l10n:option.none",
+            "@l10n:option.daily",
+            "@l10n:option.weekly",
+            "@l10n:option.monthly",
+            "@l10n:option.yearly"
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:apple.complete",
+              "action": "complete",
+              "visibleWhen": "is-pending"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:apple.reopen",
+              "action": "reopen",
+              "visibleWhen": "is-done"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:apple.get",
+              "action": "get"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "title": "@l10n:apple.observed",
+          "action": "get",
+          "fields": [
+            "title",
+            "date",
+            "time",
+            "zone",
+            "priority",
+            "minutesBefore",
+            "alarm",
+            "interval"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "date": {
+              "label": "@l10n:field.date"
+            },
+            "time": {
+              "label": "@l10n:field.time"
+            },
+            "zone": {
+              "label": "@l10n:field.zone"
+            },
+            "priority": {
+              "label": "@l10n:field.priority"
+            },
+            "minutesBefore": {
+              "label": "@l10n:field.minutesBefore"
+            },
+            "alarm": {
+              "label": "@l10n:field.alarm"
+            },
+            "interval": {
+              "label": "@l10n:field.interval"
+            }
+          }
+        },
+        {
+          "type": "input",
+          "title": "@l10n:field.title",
+          "id": "edit-title",
+          "required": true,
+          "initialField": "title"
+        },
+        {
+          "type": "number",
+          "title": "@l10n:field.priority",
+          "id": "edit-priority",
+          "integer": true,
+          "required": true,
+          "initialField": "priority"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:apple.rename",
+          "action": "rename"
+        },
+        {
+          "type": "group",
+          "title": "@l10n:apple.schedule",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:apple.dueHint"
+            },
+            {
+              "type": "input",
+              "title": "@l10n:apple.date",
+              "id": "edit-date",
+              "initialField": "date"
+            },
+            {
+              "type": "input",
+              "title": "@l10n:apple.time",
+              "id": "edit-time",
+              "initialField": "time"
+            },
+            {
+              "type": "input",
+              "title": "@l10n:field.zone",
+              "id": "edit-zone",
+              "initialField": "zone"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:apple.alarmHint"
+            },
+            {
+              "type": "number",
+              "title": "@l10n:field.minutesBefore",
+              "id": "edit-minutesBefore",
+              "integer": true,
+              "required": true,
+              "initialField": "minutesBefore"
+            },
+            {
+              "type": "input",
+              "title": "@l10n:field.alarm",
+              "id": "edit-alarm",
+              "initialField": "alarm"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:apple.repeatHint"
+            },
+            {
+              "type": "picker",
+              "title": "@l10n:field.frequency",
+              "id": "edit-frequency",
+              "options": [
+                "none",
+                "daily",
+                "weekly",
+                "monthly",
+                "yearly"
+              ],
+              "optionLabels": [
+                "@l10n:option.none",
+                "@l10n:option.daily",
+                "@l10n:option.weekly",
+                "@l10n:option.monthly",
+                "@l10n:option.yearly"
+              ],
+              "required": true,
+              "initialField": "frequency"
+            },
+            {
+              "type": "number",
+              "title": "@l10n:field.interval",
+              "id": "edit-interval",
+              "integer": true,
+              "required": true,
+              "initialField": "interval"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:apple.reschedule",
+              "action": "reschedule"
+            }
+          ],
+          "visibleWhen": "is-simple"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:apple.advanced",
+          "visibleWhen": "is-complex"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:apple.series"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:apple.delete",
+          "action": "delete"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:apple.next"
+        },
+        {
+          "type": "text",
+          "source": "system",
+          "fields": [
+            "next"
+          ]
+        }
+      ]
+    }
+  ],
+  "emptyState": "@l10n:apple.empty",
+  "errorState": "@l10n:apple.error"
+}

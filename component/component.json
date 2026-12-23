@@ -26,6 +26,14 @@
       "requires": [
         "connector:reminders"
       ]
+    },
+    {
+      "id": "apple-reminders",
+      "name": "Apple Reminders",
+      "entry": "views/apple-reminders.json",
+      "requires": [
+        "connector:apple-reminders"
+      ]
     }
   ]
 }

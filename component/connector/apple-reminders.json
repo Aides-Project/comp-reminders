@@ -132,9 +132,18 @@
                 "interval": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 365
+                  "maximum": 2147483647
                 },
                 "complex": {
+                  "type": "boolean"
+                },
+                "pending": {
+                  "type": "boolean"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "simple": {
                   "type": "boolean"
                 }
               },
@@ -151,7 +160,10 @@
                 "minutesBefore",
                 "frequency",
                 "interval",
-                "complex"
+                "complex",
+                "pending",
+                "done",
+                "simple"
               ],
               "additionalProperties": false
             },
@@ -299,9 +311,18 @@
                 "interval": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 365
+                  "maximum": 2147483647
                 },
                 "complex": {
+                  "type": "boolean"
+                },
+                "pending": {
+                  "type": "boolean"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "simple": {
                   "type": "boolean"
                 }
               },
@@ -318,7 +339,10 @@
                 "minutesBefore",
                 "frequency",
                 "interval",
-                "complex"
+                "complex",
+                "pending",
+                "done",
+                "simple"
               ],
               "additionalProperties": false
             },
@@ -508,9 +532,18 @@
                 "interval": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 365
+                  "maximum": 2147483647
                 },
                 "complex": {
+                  "type": "boolean"
+                },
+                "pending": {
+                  "type": "boolean"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "simple": {
                   "type": "boolean"
                 }
               },
@@ -527,7 +560,10 @@
                 "minutesBefore",
                 "frequency",
                 "interval",
-                "complex"
+                "complex",
+                "pending",
+                "done",
+                "simple"
               ],
               "additionalProperties": false
             },
@@ -735,9 +771,18 @@
                 "interval": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 365
+                  "maximum": 2147483647
                 },
                 "complex": {
+                  "type": "boolean"
+                },
+                "pending": {
+                  "type": "boolean"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "simple": {
                   "type": "boolean"
                 }
               },
@@ -754,7 +799,10 @@
                 "minutesBefore",
                 "frequency",
                 "interval",
-                "complex"
+                "complex",
+                "pending",
+                "done",
+                "simple"
               ],
               "additionalProperties": false
             },
@@ -911,9 +959,18 @@
                 "interval": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 365
+                  "maximum": 2147483647
                 },
                 "complex": {
+                  "type": "boolean"
+                },
+                "pending": {
+                  "type": "boolean"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "simple": {
                   "type": "boolean"
                 }
               },
@@ -930,7 +987,10 @@
                 "minutesBefore",
                 "frequency",
                 "interval",
-                "complex"
+                "complex",
+                "pending",
+                "done",
+                "simple"
               ],
               "additionalProperties": false
             },
@@ -1087,9 +1147,18 @@
                 "interval": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 365
+                  "maximum": 2147483647
                 },
                 "complex": {
+                  "type": "boolean"
+                },
+                "pending": {
+                  "type": "boolean"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "simple": {
                   "type": "boolean"
                 }
               },
@@ -1106,7 +1175,10 @@
                 "minutesBefore",
                 "frequency",
                 "interval",
-                "complex"
+                "complex",
+                "pending",
+                "done",
+                "simple"
               ],
               "additionalProperties": false
             },

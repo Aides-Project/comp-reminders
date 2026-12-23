@@ -16,7 +16,10 @@
         "minutesBefore": 15,
         "frequency": "weekly",
         "interval": 2,
-        "complex": false
+        "complex": false,
+        "pending": true,
+        "done": false,
+        "simple": true
       },
       {
         "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -31,7 +34,10 @@
         "minutesBefore": -1,
         "frequency": "none",
         "interval": 1,
-        "complex": false
+        "complex": false,
+        "pending": true,
+        "done": false,
+        "simple": true
       }
     ]
   }
