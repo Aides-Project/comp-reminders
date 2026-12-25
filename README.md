@@ -90,7 +90,7 @@ node "$TOOLS/cli/index.mts" package
 node "$TOOLS/cli/index.mts" verify dist/reminders-1.1.0.zip dist/reminders-1.1.0.zip.sha256
 ~~~
 
-With `AIDES_DEBUG_SERVER` pointing to a disposable debug server, run the [isolated installation](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/docs/development.md#reproduce-an-isolated-installation) below. Optionally append a verified 1.0.0 ZIP to rehearse an upgrade. The read fixture only accesses a synthetic Aides dataset.
+With `AIDES_DEBUG_SERVER` pointing to a disposable debug server, run the [isolated installation](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation) below. Optionally append a verified 1.0.0 ZIP to rehearse an upgrade. The read fixture only accesses a synthetic Aides dataset.
 
 ~~~sh
 node "$TOOLS/cli/isolated.mts" dist/reminders-1.1.0.zip test/isolated.json
