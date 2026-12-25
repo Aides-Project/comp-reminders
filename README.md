@@ -1,16 +1,62 @@
 # Reminders
 
-Choose **Aides reminders** for workspace records or **Apple Reminders** for one writable system list. The two views have separate permissions. Selecting a source never copies a reminder or schedules an alert in the other source.
+## Overview
 
-Version 1.1.0 requires Aides 0.8.1, the Apple host capability v1, schema 1 and presentation 4. Production installations use the signed official catalog. Aides 0.8.0 users can continue with 1.0.0. The existing Aides dataset, local connector and local view keep their IDs and record format. No migration is needed.
+Reminders keeps deadlines in an Aides Area. Each reminder has its own date,
+time and time zone, so you can schedule a call in London while working in
+Shanghai. The published version (1.0.0) stores records in your workspace and
+does not access Apple Reminders.
 
-## Aides reminders
+## Features
 
-Choose a dataset in the current Area. Grant list access to read it. Save and delete require separate permission and review. Choose the date, time and IANA time zone. A due rule needs approval, a destination and a running workspace host. Only pending records qualify. Mark reminders as done or cancelled to stop future notices. The workspace retains the dataset on removal.
+- Create, reschedule and delete reminders in a native view available in English and Simplified Chinese.
+- Review the time zone alongside each due time. Select a row to see or edit its details.
+- Receive notices for **Pending** reminders when a due rule is active.
+- Mark a reminder **Done** or **Cancelled** to stop future notices and keep the record.
 
-Read the dataset revision and record version before editing. On conflict, reload and compare the record before submitting another change. Agent access requires its own grant.
+## Getting started
 
-## Apple Reminders
+1. Install Reminders from the signed official catalog in Aides. Add it to an Area and choose a dedicated dataset.
+2. Allow the view to list and save records. Open **Reminders** and choose **New reminder**.
+3. Enter a title, date and time. Check the **IANA time zone** field, which starts at `UTC`. Leave the status at **Pending**, choose **Save** and review the change.
+4. To receive notices, select a receiving device and approve a due rule for the dataset. Keep the workspace host running.
+
+## Examples
+
+To review optics at 3 pm London time, enter **Review optics**, choose
+29 February 2028, set the time to `15:00` and enter `Europe/London`.
+After saving, check that the row shows the expected time and zone.
+
+If your study session moves to 4 pm, open the same row, change the time to
+`16:00` and save. After studying, set the status to **Done** and save again.
+
+## Requirements
+
+Reminders 1.0.0 requires Aides 0.8.0 or later. No separate account or external
+service is required. For notices, allow notifications on the receiving device.
+Check automation status if a notice does not arrive.
+
+## Permissions
+
+Grant **list** to read the selected dataset. Grant **save** to create or edit
+records and **delete** only if you need to remove them. Review each change.
+Agent access and the automatic check for due reminders require separate grants.
+Removing the component leaves the dataset in the workspace.
+
+Changes use the dataset revision and the version of the record you opened.
+If someone else edits it, reload and compare the latest details before saving.
+After an interrupted change, check the receipt and current record before retrying.
+
+## Development
+
+### Apple Reminders in the development build
+
+The proposed 1.1.0 release requires Aides 0.8.1, Apple host capability v1,
+schema 1 and presentation 4. Its **Aides reminders** view keeps the local
+connector, view and dataset IDs, record format and approved due rule. No data
+migration is needed. The separate **Apple Reminders** view uses a writable
+system list. Each view needs its own permissions. Switching views never copies
+reminders or schedules alerts in the other source.
 
 1. Enable the Apple Reminders connector for this Area. Select the target Mac and grant only the operations you need. Allow Reminders access on that Mac and select a writable list. Check the account, device and list even when names match.
 2. Open the Apple Reminders view. It loads pending items by default. Choose Done or All to include completed items. Search titles or change the filters and reload. For more than 50 matches, enter the next offset shown below the results and reload. Reset the offset to zero for a new search.
@@ -23,11 +69,14 @@ Use a fixed RFC 3339 instant for a single alert, or enter minutes before a timed
 
 Every change to an existing item carries the observed identifier, revision and original title. If the grant expires, the Mac goes offline or the list becomes unavailable, restore access to the chosen list and reload. Check the receipt and current record before retrying an uncertain change. Never use another account, list or Aides dataset as a fallback.
 
-## Reproduce the development checks
+### Reproduce the development checks
 
 Use Node 24.12 or later. Set `TOOLS` to a reviewed checkout of [Aides components](https://github.com/Aides-Project/components) that includes the Apple v1 route table. Both workflow pins must point at that reviewed revision before publication.
 
 ~~~sh
+git clone https://github.com/Aides-Project/components.git .aides-tools
+git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
+export TOOLS="$PWD/.aides-tools"
 node "$TOOLS/cli/index.mts" inspect
 node "$TOOLS/cli/index.mts" validate
 node "$TOOLS/cli/index.mts" locales
@@ -41,7 +90,7 @@ node "$TOOLS/cli/index.mts" package
 node "$TOOLS/cli/index.mts" verify dist/reminders-1.1.0.zip dist/reminders-1.1.0.zip.sha256
 ~~~
 
-With `AIDES_DEBUG_SERVER` pointing to a disposable debug server, run the [isolated installation](https://github.com/Aides-Project/components/blob/main/docs/development.md#reproduce-an-isolated-installation) below. Optionally append a verified 1.0.0 ZIP to rehearse an upgrade. The read fixture only accesses a synthetic Aides dataset.
+With `AIDES_DEBUG_SERVER` pointing to a disposable debug server, run the [isolated installation](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/docs/development.md#reproduce-an-isolated-installation) below. Optionally append a verified 1.0.0 ZIP to rehearse an upgrade. The read fixture only accesses a synthetic Aides dataset.
 
 ~~~sh
 node "$TOOLS/cli/isolated.mts" dist/reminders-1.1.0.zip test/isolated.json
@@ -55,3 +104,15 @@ node "$TOOLS/cli/index.mts" preview component views/apple-reminders.json normal 
 ~~~
 
 Previews use synthetic data. Test real permissions and write receipts separately with a dedicated test account and disposable lists. Verify identical local and iCloud list names, revocation, a read-only or removed list, a changed record, an interrupted write and a recurring reminder. Check that only the selected list changes and Aides does not send a second notification.
+
+## Contributing
+
+Read the [contribution guide](CONTRIBUTING.md) and [development checklist](AGENTS.md).
+Include synthetic regression cases and document permission or compatibility
+changes in the [changelog](CHANGELOG.md). Keep generated archives out of Git.
+GitHub Releases document official versions. Install official components only
+through the signed Aides catalog.
+
+## License
+
+[MIT](LICENSE). Keep the copyright and permission notice with copies.
