@@ -86,7 +86,7 @@ Every change to an existing item carries the observed identifier, revision and o
 
 ### Reproduce the development checks
 
-Use Node 24.12 or later. Set `TOOLS` to a reviewed checkout of [Aides components](https://github.com/Aides-Project/components) that supports Apple v1 and chatSummary v1. The published workflow pin predates chat summaries. For local testing use the reviewed development checkout. Update the workflow pins together only after the tools are published.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `TOOLS` to that checkout, which also supports Apple v1.
 
 ~~~sh
 export TOOLS="${TOOLS:-$PWD/../components}"
@@ -104,7 +104,7 @@ node "$TOOLS/cli/index.mts" package
 node "$TOOLS/cli/index.mts" verify dist/reminders-1.2.0.zip dist/reminders-1.2.0.zip.sha256
 ~~~
 
-With `AIDES_DEBUG_SERVER` pointing to a disposable debug server, run the [isolated installation](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation) below. Optionally append a verified 1.0.0 ZIP to rehearse an upgrade. The read fixture only accesses a synthetic Aides dataset.
+With `AIDES_DEBUG_SERVER` pointing to a disposable debug server, run the [isolated installation](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/docs/development.md#reproduce-an-isolated-installation) below. Optionally append a verified 1.0.0 ZIP to rehearse an upgrade. The read fixture only accesses a synthetic Aides dataset.
 
 ~~~sh
 node "$TOOLS/cli/isolated.mts" dist/reminders-1.2.0.zip test/isolated.json
