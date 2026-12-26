@@ -9,7 +9,7 @@
     {
       "id": "list",
       "name": "Find Apple reminders",
-      "description": "Read only the selected system list. Filter by status (default pending) and title substring. Use next as offset. Resolve duplicate titles and lists with the user before editing.",
+      "description": "Read only the selected system list. Filter by status (default pending) and title substring. Use next as offset. Keep date-only and unscheduled entries distinct. Resolve matching titles and lists with the user before edits. Confirm the Mac, account, list and item before completing or reopening. Never duplicate an Apple alert in Aides.",
       "keywords": [
         "Apple Reminders",
         "Apple 提醒事项",

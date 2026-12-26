@@ -1,6 +1,21 @@
 {
   "presentationVersion": 4,
   "title": "@l10n:view.apple-reminders.name",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "apple-reminders",
+      "operation": "list",
+      "layout": "list",
+      "fields": [
+        "items.title",
+        "items.date",
+        "items.time",
+        "items.zone",
+        "items.status"
+      ]
+    }
+  ],
   "state": {
     "status": "pending",
     "search": "",

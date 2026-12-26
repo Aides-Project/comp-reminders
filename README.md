@@ -49,9 +49,24 @@ After an interrupted change, check the receipt and current record before retryin
 
 ## Development
 
+### Chat summaries in the 1.2.0 development build
+
+Ask “Which pending Aides reminders are due today?” or “Show my pending
+Apple reminders for the selected list.” Grant the Agent access to list
+only the intended source. Each authorized result has its own read-only
+summary showing the title, due date, time, time zone and status. An Apple
+reminder can have just a date or no schedule. A blank time never means
+midnight. Matching titles across sources can refer to different reminders.
+
+To complete or reopen a reminder, open its original view, check the
+dataset or the Mac, account and list, then verify the current item before
+approving the change. If the result has expired or access has changed,
+check the original connection and request a fresh list. Opening a chat
+summary never schedules an alert or copies a record.
+
 ### Apple Reminders in the development build
 
-The proposed 1.1.0 release requires Aides 0.8.1, Apple host capability v1,
+The 1.2.0 candidate requires Aides 0.8.3, chatSummary v1, Apple host capability v1,
 schema 1 and presentation 4. Its **Aides reminders** view keeps the local
 connector, view and dataset IDs, record format and approved due rule. No data
 migration is needed. The separate **Apple Reminders** view uses a writable
@@ -71,12 +86,11 @@ Every change to an existing item carries the observed identifier, revision and o
 
 ### Reproduce the development checks
 
-Use Node 24.12 or later. Set `TOOLS` to a reviewed checkout of [Aides components](https://github.com/Aides-Project/components) that includes the Apple v1 route table. Both workflow pins must point at that reviewed revision before publication.
+Use Node 24.12 or later. Set `TOOLS` to a reviewed checkout of [Aides components](https://github.com/Aides-Project/components) that supports Apple v1 and chatSummary v1. The published workflow pin predates chat summaries. For local testing use the reviewed development checkout. Update the workflow pins together only after the tools are published.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export TOOLS="$PWD/.aides-tools"
+export TOOLS="${TOOLS:-$PWD/../components}"
+export AIDES_COMPONENT_CLI="$TOOLS/cli/index.mts"
 node "$TOOLS/cli/index.mts" inspect
 node "$TOOLS/cli/index.mts" validate
 node "$TOOLS/cli/index.mts" locales
@@ -87,13 +101,13 @@ do
 done
 node --test test/*.test.mjs
 node "$TOOLS/cli/index.mts" package
-node "$TOOLS/cli/index.mts" verify dist/reminders-1.1.0.zip dist/reminders-1.1.0.zip.sha256
+node "$TOOLS/cli/index.mts" verify dist/reminders-1.2.0.zip dist/reminders-1.2.0.zip.sha256
 ~~~
 
 With `AIDES_DEBUG_SERVER` pointing to a disposable debug server, run the [isolated installation](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation) below. Optionally append a verified 1.0.0 ZIP to rehearse an upgrade. The read fixture only accesses a synthetic Aides dataset.
 
 ~~~sh
-node "$TOOLS/cli/isolated.mts" dist/reminders-1.1.0.zip test/isolated.json
+node "$TOOLS/cli/isolated.mts" dist/reminders-1.2.0.zip test/isolated.json
 ~~~
 
 Set `AIDES_DESKTOP` to an isolated debug build. Repeat both previews for en and zh-Hans in the normal, empty, denied and error states. Close each preview to continue.

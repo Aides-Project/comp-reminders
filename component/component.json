@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "reminders",
   "name": "Reminders",
-  "version": "1.1.0",
-  "minAidesVersion": "0.8.1",
+  "version": "1.2.0",
+  "minAidesVersion": "0.8.3",
   "description": "Keep reminders in Aides or manage a selected Apple Reminders list.",
   "license": "MIT",
   "connectors": [

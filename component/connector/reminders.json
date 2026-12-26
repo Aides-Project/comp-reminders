@@ -136,7 +136,7 @@
         "Reminders",
         "提醒事项"
       ],
-      "description": "Read matching reminders with the dataset revision and record versions. Use filter for exact matches or where with field, op and value."
+      "description": "Read only the selected Aides dataset. Use filter for exact matches or where with field, op and value. Show due times with their zones and status. Keep the dataset revision and record versions for review. Never copy reminders or alerts to Apple Reminders."
     },
     {
       "id": "save",

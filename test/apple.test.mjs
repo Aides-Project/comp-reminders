@@ -6,7 +6,7 @@ import apple from '../component/connector/apple-reminders.json' with { type: 'js
 
 test('Upgrades preserve the local dataset and keep notification ownership exclusive', () => {
   assert.equal(manifest.id, 'reminders')
-  assert.equal(manifest.minAidesVersion, '0.8.1')
+  assert.equal(manifest.minAidesVersion, '0.8.3')
   assert.deepEqual(manifest.connectors.map(c => c.id), ['reminders', 'apple-reminders'])
   assert.deepEqual(local.datasets.map(c => [c.id, c.version]), [['reminders', 1]])
   assert.deepEqual(local.notices.map(n => [n.slot, n.collection, n.when]), [['reminders', 'reminders', {status:'pending'}]])
